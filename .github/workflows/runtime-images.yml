@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main, maintenance/runtime-image-security]
+concurrency:
+  group: application-images-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

@@ -1,9 +1,13 @@
 name: PostgreSQL image
 on:
   push:
+    branches: [main]
   pull_request:
   schedule:
     - cron: '49 9 * * 1'
+concurrency:
+  group: postgres-image-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
