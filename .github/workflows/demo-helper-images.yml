@@ -4,6 +4,9 @@ on:
   push:
     branches: [main, maintenance/demo-helper-images]
     paths: ['infra/k3d/scenario-images.env', 'infra/k3d/scenarios/**', '.github/workflows/demo-helper-images.yml']
+concurrency:
+  group: demo-helper-images-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

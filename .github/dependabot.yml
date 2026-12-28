@@ -5,8 +5,25 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "docker"
+    directories: ["/backend", "/deploy/postgres", "/infra/k3d/sample-app"]
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 1
+    groups:
+      container-patches:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
