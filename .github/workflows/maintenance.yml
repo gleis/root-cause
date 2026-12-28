@@ -1,9 +1,13 @@
 name: Maintenance
 on:
   push:
+    branches: [main]
   pull_request:
   schedule:
     - cron: "23 9 * * 1"
+concurrency:
+  group: maintenance-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
