@@ -8,6 +8,6 @@ RUN echo 'cd9719b775dbfedae53923c9b0dc792b66d42c51e0b36652ed6f747fbadc0164  /tmp
 COPY deploy/postgres/gosu.go.mod ./go.mod
 COPY deploy/postgres/gosu.go.sum ./go.sum
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -mod=readonly -trimpath -o /gosu .
-FROM postgres:16-alpine@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139
+FROM postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
 RUN apk upgrade --no-cache
 COPY --from=gosu --chmod=0755 /gosu /usr/local/bin/gosu
